@@ -42,5 +42,19 @@
     border-radius: 50%;
 }
 
-@media (min-width: 1080px) {
+.dropdown-nav {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    gap: 10px;
+    padding: 10px;
+    justify-content: center;
+    top: 40px;
+    right: -74px;
+    min-width: 200px;
+    background-color: var(--navbar-bg);
+}
+
+.mobile-navbar {
+    position: relative;
 }

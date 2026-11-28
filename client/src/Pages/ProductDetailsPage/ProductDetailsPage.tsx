@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
-import type {productItemType} from "../../Components/Product/Product.type"
 import { useParams } from "react-router";
+import type {productItemType} from "../../Components/Product/Product.type"
+import Button from "../../Components/Button/Button";
+import { addItemToBasket } from "../BasketPage/BasketApi";
 
 import './ProductDetailsPage.css';
 
 function ProductDetailsPage() {
   const params = useParams();
   const [product, setProduct] = useState<productItemType>();
+  const [quantity, setQuantity] = useState(1);
 
   useEffect(()=>{
     const fetchProduct = async ()=>{
@@ -41,6 +44,17 @@ function ProductDetailsPage() {
                 <p>{product.brand}</p>
                 <p>In stock: {product.quantityInStock}</p>
               </div>
+            </div>
+            <br />
+            <div className="add-to-basket-section">
+              <input 
+                type="number" 
+                min="1"
+                className="product-quantity-input" 
+                value={quantity} 
+                onChange={(e) => setQuantity(Number(e.target.value))}
+              />
+              <Button buttonText="Add to basket" fn={function(){addItemToBasket(product.id, quantity)}}></Button>
             </div>
           </div>
         </div>: null

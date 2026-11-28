@@ -7,6 +7,15 @@
     gap: 10px;
 }
 
+.add-to-basket-section {
+    display: flex;
+    gap: 10px;
+}
+
+.product-quantity-input {
+    max-width: 40px;
+}
+
 @media (min-width: 1080px) {
     .product-details-container {
         max-width: 1200px;

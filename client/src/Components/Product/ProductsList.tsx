@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type {productItemType} from "./Product.type";
 import ProductCard from './ProductCard';
+
 import './ProductsList.css';
 
 function ProductList() {
@@ -17,8 +18,7 @@ function ProductList() {
   }, []);
 
   return (
-    <div> 
-      <div className="products-list">
+    <div className="products-list">
       {
         products? 
         <>
@@ -29,7 +29,6 @@ function ProductList() {
           })}
         </>:null
       }
-      </div>
     </div>
   )
 }

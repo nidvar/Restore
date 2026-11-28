@@ -1,0 +1,9 @@
+.shopping-cart-item {
+    max-height: 80px;
+    border: 1px solid black;
+    display: flex;
+}
+
+.shopping-cart-item img{
+    max-height: 80px;
+}

@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Menu, Moon, ShoppingBasketIcon, Sun } from 'lucide-react';
 import { Link } from 'react-router';
 
 import './Navbar.css';
 
 function Navbar() {
-    const [theme, setTheme] = useState<string>(() => {
-      return localStorage.getItem('theme') || 'light';
-    });
+  const [theme, setTheme] = useState<string>(() => {
+    return localStorage.getItem('theme') || 'light';
+  });
+  const [dropdown, setDropdown] = useState(false);
 
   const toggle = ()=>{
     const theme = document.documentElement.getAttribute('data-theme');
@@ -20,6 +21,14 @@ function Navbar() {
       setTheme('light');
     }
   }
+  
+  const toggleMenu = ()=>{
+    if(dropdown){
+      setDropdown(false)
+    }else{
+      setDropdown(true);
+    }
+  }
 
   return (
     <div className="navbar">
@@ -29,9 +38,26 @@ function Navbar() {
           <Link to="/">ASP.NET Core</Link>
         </div>
         <div className='nav-items-container'>
-          <Link to="/login">LOGIN</Link>
-          <Link to="/catalog">CATALOG</Link>
-          <Link to='/errortest'>ERROR TEST</Link>
+          <div className='desktop nav-items-container'>
+            <Link to="/login">LOGIN</Link>
+            <Link to="/catalog">CATALOG</Link>
+            <Link to='/errortest'>ERROR TEST</Link>
+            <Link to='/basket'><ShoppingBasketIcon /></Link>
+          </div>
+          <div className='mobile mobile-navbar'>
+            <button className='pure-button' onClick={toggleMenu}>
+              <Menu />
+            </button>
+            {
+              dropdown?
+                <div className='dropdown-nav'>
+                  <Link to="/login" onClick={toggleMenu}>LOGIN</Link>
+                  <Link to="/catalog" onClick={toggleMenu}>CATALOG</Link>
+                  <Link to='/errortest' onClick={toggleMenu}>ERROR TEST</Link>
+                  <Link to='/basket' onClick={toggleMenu}>CART</Link>
+                </div>:null
+            }
+          </div>
           <div className='toggle-theme-container' onClick={toggle}>
             {
               theme != "light"?

@@ -9,7 +9,6 @@ function ProductDetailsPage() {
   const [basket, setBasket] = useState<BasketType>();
 
   useEffect(() => {
-    console.log('basket page');
     const basketData = async () => {
       const data = await getBasket();
       console.log(data)
@@ -22,11 +21,24 @@ function ProductDetailsPage() {
     <div className="page">
       <h1>Basket Page</h1>
       {
-        basket ?
-          <div className="product-details-container">
-            <h1>Basket</h1>
+        basket && basket?.items.length > 0?
+          <div className="shopping-cart-container">
+            {
+              basket?.items.map((item)=>{
+                return (
+                  <div key={item.productId} className="shopping-cart-item">
+                    <img src={item.pictureUrl} />
+                    <div>
+                      <p>{item.name}</p>
+                      <p>${item.price/100}.00</p>
+                    </div>
+                  </div>
+                )
+              })
+            }
             <Button buttonText="EMPTY BASKET" fn={function(){emptyBasket()}}></Button>
-          </div> : null
+          </div>:
+          <div><p>Your shopping cart is empty</p></div>
       }
     </div>
   )
