@@ -5,6 +5,7 @@
 
 .shopping-cart-item-container {
     display: flex;
+    justify-content: space-between;
     padding: 6px;
     margin: 10px 0;
     box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
@@ -26,4 +27,11 @@
 .shopping-cart-price-container {
     display: flex;
     gap: 30px;
+}
+
+.delete-cart-item {
+    padding: 5px;
+    font-size: 12px;
+    color: red;
+    cursor: pointer;
 }

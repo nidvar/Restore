@@ -1,6 +1,6 @@
 import { useContext, useEffect } from "react";
 import { GlobalStateContext } from "../../Context/GlobalStateContext";
-import { emptyBasket } from "./BasketApi";
+import { emptyBasket, removeItemFromBasket } from "./BasketApi";
 
 import Button from "../../Components/Button/Button";
 
@@ -13,6 +13,11 @@ function ProductDetailsPage() {
     await emptyBasket();
     context?.getBasketData();
   };
+
+  const handleRemoveItem = async (id: string | number, quantity: number) => {
+    await removeItemFromBasket(id, quantity);
+    context?.getBasketData();
+  }
 
   useEffect(()=>{
     context?.getBasketData();
@@ -28,14 +33,17 @@ function ProductDetailsPage() {
               context?.globalBasket?.items.map((item)=>{
                 return (
                   <div key={item.productId} className="shopping-cart-item-container">
-                    <img src={item.pictureUrl} />
-                    <div className="shopping-cart-description-container">
-                      <p>{item.name}</p>
-                      <div className="shopping-cart-price-container">
-                        <p>${(item.price/100).toFixed(2)} x {item.quantity}</p>
-                        <p className="light-blue">${(item.price/100 * item.quantity).toFixed(2)}</p>
+                    <div className="flex">
+                      <img src={item.pictureUrl} />
+                      <div className="shopping-cart-description-container">
+                        <p>{item.name}</p>
+                        <div className="shopping-cart-price-container">
+                          <p>${(item.price/100).toFixed(2)} x {item.quantity}</p>
+                          <p className="light-blue">${(item.price/100 * item.quantity).toFixed(2)}</p>
+                        </div>
                       </div>
                     </div>
+                    <div className="delete-cart-item" onClick={function(){handleRemoveItem(item.productId, item.quantity)}}>X</div>
                   </div>
                 )
               })
