@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import { GlobalStateContext } from '../../Context/GlobalStateContext';
 import { Menu, Moon, ShoppingBasketIcon, Sun } from 'lucide-react';
 import { Link } from 'react-router';
@@ -47,7 +47,7 @@ function Navbar() {
             <Link to='/basket'>
               <div className='shopping-basket-icon-container'>
                 <ShoppingBasketIcon />
-                <div className='number-circle-desktop number-circle'>{context?.globalBasket?.items.length}</div>
+                <div className='number-circle-desktop number-circle'>{context?.quantity}</div>
               </div>
             </Link>
           </div>
@@ -63,7 +63,7 @@ function Navbar() {
                   <Link to='/basket' onClick={toggleMenu}>
                     <div className='shopping-basket-icon-container'>
                       <ShoppingBasketIcon />
-                      <div className='number-circle-mobile number-circle'>{context?.globalBasket?.items.length}</div>
+                      <div className='number-circle-mobile number-circle'>{context?.quantity}</div>
                     </div>
                   </Link>
                 </div>:null
