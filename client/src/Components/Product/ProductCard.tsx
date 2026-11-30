@@ -10,7 +10,7 @@ function App({productItem}: {productItem:productItemType}) {
         <img src={productItem.pictureUrl} />
         <div className='product-description semi-bold'>
           <p className='uppercase font-sm'>{productItem.name}</p>
-          <p className='purple'>${productItem.price/100}.00</p>
+          <p className='purple'>${(productItem.price/100).toFixed(2)}</p>
         </div>
       </div>
     </Link>

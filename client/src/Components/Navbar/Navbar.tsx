@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { GlobalStateContext } from '../../Context/GlobalStateContext';
 import { Menu, Moon, ShoppingBasketIcon, Sun } from 'lucide-react';
 import { Link } from 'react-router';
 
 import './Navbar.css';
 
 function Navbar() {
+  const context = useContext(GlobalStateContext);
+
   const [theme, setTheme] = useState<string>(() => {
     return localStorage.getItem('theme') || 'light';
   });
@@ -41,7 +44,12 @@ function Navbar() {
           <div className='desktop nav-items-container'>
             <Link to="/login">LOGIN</Link>
             <Link to="/catalog">CATALOG</Link>
-            <Link to='/basket'><ShoppingBasketIcon /></Link>
+            <Link to='/basket'>
+              <div className='shopping-basket-icon-container'>
+                <ShoppingBasketIcon />
+                <div className='number-circle-desktop number-circle'>{context?.globalBasket?.items.length}</div>
+              </div>
+            </Link>
           </div>
           <div className='mobile mobile-navbar'>
             <button className='pure-button' onClick={toggleMenu}>
@@ -52,7 +60,12 @@ function Navbar() {
                 <div className='dropdown-nav'>
                   <Link to="/login" onClick={toggleMenu}>LOGIN</Link>
                   <Link to="/catalog" onClick={toggleMenu}>CATALOG</Link>
-                  <Link to='/basket' onClick={toggleMenu}>CART</Link>
+                  <Link to='/basket' onClick={toggleMenu}>
+                    <div className='shopping-basket-icon-container'>
+                      <ShoppingBasketIcon />
+                      <div className='number-circle-mobile number-circle'>{context?.globalBasket?.items.length}</div>
+                    </div>
+                  </Link>
                 </div>:null
             }
           </div>

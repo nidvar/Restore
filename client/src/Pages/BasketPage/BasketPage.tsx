@@ -1,62 +1,39 @@
-import { useEffect, useState } from "react";
-import type { BasketType, ItemType } from "../../Types";
-import { emptyBasket, getBasket } from "./BasketApi";
+import { useContext, useEffect } from "react";
+import { GlobalStateContext } from "../../Context/GlobalStateContext";
+import { emptyBasket } from "./BasketApi";
 
 import Button from "../../Components/Button/Button";
 
 import './BasketPage.css';
 
 function ProductDetailsPage() {
-  const [basket, setBasket] = useState<BasketType>();
-  const [totalCost, setTotalCost] = useState(0);
-  const [quantity, setQuantity] = useState(0);
+  const context = useContext(GlobalStateContext);
 
   const handleEmptyBasket = async () => {
     await emptyBasket();
-
-    setBasket(undefined);
-    setTotalCost(0);
-    setQuantity(0);
+    context?.getBasketData();
   };
 
-  useEffect(() => {
-    const basketData = async () => {
-      const data = await getBasket();
-      console.log(data);
-
-      let total = 0;
-      let quantity = 0;
-
-      if(data && data.items.length > 0){
-        data.items.forEach((item: ItemType)=>{
-          const cost = (item.price/100) * (item.quantity);
-          total = total + cost;
-          quantity = quantity + item.quantity;
-        })
-      }
-      setTotalCost(total);
-      setQuantity(quantity);
-      setBasket(data);
-    }
-    basketData();
+  useEffect(()=>{
+    context?.getBasketData();
   }, []);
 
   return (
     <div className="page">
       <h1 className="text-center">Shopping Cart</h1>
       {
-        basket && basket?.items.length > 0?
+        context?.globalBasket && context?.globalBasket?.items.length > 0?
           <div className="shopping-cart-container">
             {
-              basket?.items.map((item)=>{
+              context?.globalBasket?.items.map((item)=>{
                 return (
                   <div key={item.productId} className="shopping-cart-item-container">
                     <img src={item.pictureUrl} />
                     <div className="shopping-cart-description-container">
                       <p>{item.name}</p>
                       <div className="shopping-cart-price-container">
-                        <p>${item.price/100}.00 x {item.quantity}</p>
-                        <p className="light-blue">${item.price/100 * item.quantity}</p>
+                        <p>${(item.price/100).toFixed(2)} x {item.quantity}</p>
+                        <p className="light-blue">${(item.price/100 * item.quantity).toFixed(2)}</p>
                       </div>
                     </div>
                   </div>
@@ -64,8 +41,8 @@ function ProductDetailsPage() {
               })
             }
             <div className="flex-col gap-10">
-              <p>Number of items: {quantity}</p>
-              <p>Total cost: {totalCost}</p>
+              <p>Number of items: <strong>{context?.quantity}</strong></p>
+              <p>Total cost: <strong>${context?.totalCost}</strong></p>
             </div>
             <br />
             <Button buttonText="EMPTY BASKET" fn={function(){handleEmptyBasket()}}></Button>
@@ -76,4 +53,4 @@ function ProductDetailsPage() {
   )
 }
 
-export default ProductDetailsPage
+export default ProductDetailsPage;

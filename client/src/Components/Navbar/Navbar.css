@@ -55,6 +55,41 @@
     background-color: var(--navbar-bg);
 }
 
+.dropdown-nav a {
+    padding: 4px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+}
+
 .mobile-navbar {
     position: relative;
+}
+
+.shopping-basket-icon-container {
+    position: relative;
+}
+
+.number-circle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 15px;
+    width: 15px;
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    color: black;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.number-circle-desktop{
+    top: 0;
+    right: -5px;
+}
+
+.number-circle-mobile{
+    top: 0;
+    left: 15px;
 }

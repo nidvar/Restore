@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useParams } from "react-router";
 import type {productItemType} from "../../Components/Product/Product.type"
 import Button from "../../Components/Button/Button";
 import { addItemToBasket } from "../BasketPage/BasketApi";
+import { GlobalStateContext } from "../../Context/GlobalStateContext";
 
 import './ProductDetailsPage.css';
 
 function ProductDetailsPage() {
+  const context = useContext(GlobalStateContext);
   const params = useParams();
   const [product, setProduct] = useState<productItemType>();
   const [quantity, setQuantity] = useState(1);
@@ -16,6 +18,7 @@ function ProductDetailsPage() {
     await addItemToBasket(id, quantity); 
     setQuantity(1);
     setSuccess('Product added to cart');
+    context?.getBasketData();
   }
 
   useEffect(()=>{
