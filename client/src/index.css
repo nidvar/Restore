@@ -21,6 +21,10 @@
   flex-direction: column;
 }
 
+.w-full {
+  width: 100%;
+}
+
 .flex-space-between {
   display: flex;
   justify-content: space-between;

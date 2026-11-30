@@ -1,9 +1,29 @@
-.shopping-cart-item {
-    max-height: 80px;
-    border: 1px solid black;
-    display: flex;
+.shopping-cart-container {
+    max-width: 600px;
+    margin: auto;
 }
 
-.shopping-cart-item img{
+.shopping-cart-item-container {
+    display: flex;
+    padding: 6px;
+    margin: 10px 0;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    background-color: var(--product-card-bg);
+}
+
+.shopping-cart-description-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+}
+
+.shopping-cart-item-container img{
     max-height: 80px;
+    border-radius: 2px;
+}
+
+.shopping-cart-price-container {
+    display: flex;
+    gap: 30px;
 }

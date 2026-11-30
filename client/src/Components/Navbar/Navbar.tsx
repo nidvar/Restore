@@ -41,7 +41,6 @@ function Navbar() {
           <div className='desktop nav-items-container'>
             <Link to="/login">LOGIN</Link>
             <Link to="/catalog">CATALOG</Link>
-            <Link to='/errortest'>ERROR TEST</Link>
             <Link to='/basket'><ShoppingBasketIcon /></Link>
           </div>
           <div className='mobile mobile-navbar'>
@@ -53,7 +52,6 @@ function Navbar() {
                 <div className='dropdown-nav'>
                   <Link to="/login" onClick={toggleMenu}>LOGIN</Link>
                   <Link to="/catalog" onClick={toggleMenu}>CATALOG</Link>
-                  <Link to='/errortest' onClick={toggleMenu}>ERROR TEST</Link>
                   <Link to='/basket' onClick={toggleMenu}>CART</Link>
                 </div>:null
             }

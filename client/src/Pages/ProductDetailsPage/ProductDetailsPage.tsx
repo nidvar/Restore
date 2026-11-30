@@ -10,6 +10,13 @@ function ProductDetailsPage() {
   const params = useParams();
   const [product, setProduct] = useState<productItemType>();
   const [quantity, setQuantity] = useState(1);
+  const [success, setSuccess] = useState('');
+
+  const handleAddToBasket = async (id: string | number, quantity: number) => {
+    await addItemToBasket(id, quantity); 
+    setQuantity(1);
+    setSuccess('Product added to cart');
+  }
 
   useEffect(()=>{
     const fetchProduct = async ()=>{
@@ -52,10 +59,12 @@ function ProductDetailsPage() {
                 min="1"
                 className="product-quantity-input" 
                 value={quantity} 
-                onChange={(e) => setQuantity(Number(e.target.value))}
+                onChange={(e) => {setQuantity(Number(e.target.value)); setSuccess('')}}
               />
-              <Button buttonText="Add to basket" fn={function(){addItemToBasket(product.id, quantity)}}></Button>
+              <Button buttonText="Add to basket" fn={function(){handleAddToBasket(product.id, quantity)}}></Button>
             </div>
+            <br />
+            <p>{success}</p>
           </div>
         </div>: null
       }
