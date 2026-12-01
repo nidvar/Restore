@@ -30,40 +30,45 @@ function ProductDetailsPage() {
 
   return (
     <div className="page">
-      <h1 className="text-center">Shopping Cart</h1>
       {
         context?.globalBasket && context?.globalBasket?.items.length > 0?
           <div className="shopping-cart-container">
-            {
-              context?.globalBasket?.items.map((item)=>{
-                return (
-                  <div key={item.productId} className="shopping-cart-item-container">
-                    <div className="flex">
-                      <img src={item.pictureUrl} />
-                      <div className="shopping-cart-description-container">
-                        <p>{item.name}</p>
-                        <div className="shopping-cart-price-container">
-                          <p>${(item.price/100).toFixed(2)} x {item.quantity}</p>
-                          <p className="light-blue">${(item.price/100 * item.quantity).toFixed(2)}</p>
-                        </div>
-                        <div className="plus-minus-container">
-                          <button onClick={function(){handleRemoveItem(item.productId, 1)}}>-</button>
-                          {item.quantity}
-                          <button onClick={function(){handleAddToBasket(item.productId, 1)}}>+</button>
+            <div>
+              {
+                context?.globalBasket?.items.map((item)=>{
+                  return (
+                    <div key={item.productId} className="shopping-cart-item-container items-list-container">
+                      <div className="flex flex-center">
+                        <img src={item.pictureUrl} />
+                        <div className="shopping-cart-description-container">
+                          <p>{item.name}</p>
+                          <div className="shopping-cart-price-container">
+                            <p>${(item.price/100).toFixed(2)} x {item.quantity}</p>
+                            <p className="light-blue">${(item.price/100 * item.quantity).toFixed(2)}</p>
+                          </div>
+                          <div className="plus-minus-container">
+                            <button onClick={function(){handleRemoveItem(item.productId, 1)}}>-</button>
+                            {item.quantity}
+                            <button onClick={function(){handleAddToBasket(item.productId, 1)}}>+</button>
+                          </div>
                         </div>
                       </div>
+                      <div className="delete-cart-item" onClick={function(){handleRemoveItem(item.productId, item.quantity)}}>X</div>
                     </div>
-                    <div className="delete-cart-item" onClick={function(){handleRemoveItem(item.productId, item.quantity)}}>X</div>
-                  </div>
-                )
-              })
-            }
-            <div className="flex-col gap-10">
-              <p>Number of items: <strong>{context?.quantity}</strong></p>
-              <p>Total cost: <strong>${context?.totalCost}</strong></p>
+                  )
+                })
+              }
+              <br />
+              <Button buttonText="EMPTY BASKET" fn={function(){handleEmptyBasket()}}></Button>
             </div>
-            <br />
-            <Button buttonText="EMPTY BASKET" fn={function(){handleEmptyBasket()}}></Button>
+            <div className="shopping-cart-item-container order-summary-container">
+              <p><strong>Order Summary:</strong></p>
+              <br />
+              <div className="flex-col gap-10">
+                <p>Number of items: <strong>{context?.quantity}</strong></p>
+                <p>Total cost: <strong>${context?.totalCost}</strong></p>
+              </div>
+            </div>
           </div>:
           <div className="text-center"><br /><p>Your shopping cart is empty</p></div>
       }
