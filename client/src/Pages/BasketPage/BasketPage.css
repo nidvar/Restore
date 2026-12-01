@@ -35,3 +35,22 @@
     color: red;
     cursor: pointer;
 }
+
+.plus-minus-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.plus-minus-container button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid grey;
+    background-color: inherit;
+    border-radius: 2px;
+    height: 20px;
+    width: 20px;
+    cursor: pointer;
+}

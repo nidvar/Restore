@@ -1,6 +1,6 @@
 import { useContext, useEffect } from "react";
 import { GlobalStateContext } from "../../Context/GlobalStateContext";
-import { emptyBasket, removeItemFromBasket } from "./BasketApi";
+import { addItemToBasket, emptyBasket, removeItemFromBasket } from "./BasketApi";
 
 import Button from "../../Components/Button/Button";
 
@@ -16,6 +16,11 @@ function ProductDetailsPage() {
 
   const handleRemoveItem = async (id: string | number, quantity: number) => {
     await removeItemFromBasket(id, quantity);
+    context?.getBasketData();
+  }
+
+  const handleAddToBasket = async (id: string | number, quantity: number) => {
+    await addItemToBasket(id, quantity); 
     context?.getBasketData();
   }
 
@@ -40,6 +45,11 @@ function ProductDetailsPage() {
                         <div className="shopping-cart-price-container">
                           <p>${(item.price/100).toFixed(2)} x {item.quantity}</p>
                           <p className="light-blue">${(item.price/100 * item.quantity).toFixed(2)}</p>
+                        </div>
+                        <div className="plus-minus-container">
+                          <button onClick={function(){handleRemoveItem(item.productId, 1)}}>-</button>
+                          {item.quantity}
+                          <button onClick={function(){handleAddToBasket(item.productId, 1)}}>+</button>
                         </div>
                       </div>
                     </div>
