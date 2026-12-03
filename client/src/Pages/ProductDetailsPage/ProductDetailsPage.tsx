@@ -21,6 +21,15 @@ function ProductDetailsPage() {
     context?.getBasketData();
   }
 
+  const handleQuantity = (quantity: string, quantityInStock: number) => {
+    if(Number(quantity) <= quantityInStock){
+      setQuantity(Number(quantity)); 
+    }else{
+      setQuantity(Number(quantityInStock)); 
+    }
+    setSuccess('');
+  }
+
   useEffect(()=>{
     const fetchProduct = async ()=>{
       const response = await fetch("https://localhost:5001/api/products/" + params.id)
@@ -59,10 +68,11 @@ function ProductDetailsPage() {
             <div className="add-to-basket-section">
               <input 
                 type="number" 
-                min="1"
+                min={1}
+                max={product.quantityInStock}
                 className="product-quantity-input" 
                 value={quantity} 
-                onChange={(e) => {setQuantity(Number(e.target.value)); setSuccess('')}}
+                onChange={(e) => {handleQuantity(e.target.value, product.quantityInStock)}}
               />
               <Button buttonText="Add to basket" fn={function(){handleAddToBasket(product.id, quantity)}}></Button>
             </div>

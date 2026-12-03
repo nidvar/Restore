@@ -71,21 +71,21 @@
 }
 
 .number-circle{
+    position: absolute;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 15px;
-    width: 15px;
-    position: absolute;
-    background-color: white;
+    height: 18px;
+    width: 18px;
+    background-color: purple;
     border-radius: 50%;
-    color: black;
+    color: white;
     font-size: 12px;
     font-weight: bold;
 }
 
 .number-circle-desktop{
-    top: 0;
+    top: -3px;
     right: -5px;
 }
 
