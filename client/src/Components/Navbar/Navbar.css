@@ -23,6 +23,10 @@
     gap: 10px;
 }
 
+.navbar-icon-container a {
+    display: flex;
+}
+
 .toggle-theme-container {
     display: flex;
     padding: 10px;

@@ -5,6 +5,7 @@ import { addItemToBasket, emptyBasket, removeItemFromBasket } from "./BasketApi"
 import Button from "../../Components/Button/Button";
 
 import './BasketPage.css';
+import { Link } from "react-router";
 
 function ProductDetailsPage() {
   const context = useContext(GlobalStateContext);
@@ -62,12 +63,14 @@ function ProductDetailsPage() {
               <Button buttonText="EMPTY BASKET" fn={function(){handleEmptyBasket()}}></Button>
             </div>
             <div className="shopping-cart-item-container order-summary-container">
-              <p><strong>Order Summary:</strong></p>
-              <br />
               <div className="flex-col gap-10">
-                <p>Number of items: <strong>{context?.quantity}</strong></p>
-                <p>Total cost: <strong>${context?.totalCost}</strong></p>
+                <p><strong>Order Summary:</strong></p>
+                <div className="flex-col gap-10">
+                  <p>Number of items: <strong>{context?.quantity}</strong></p>
+                  <p>Total cost: <strong>${context?.totalCost}</strong></p>
+                </div>
               </div>
+              <Link to='/checkout' className="button">Proceed to checkout</Link>
             </div>
           </div>:
           <div className="text-center"><br /><p>Your shopping cart is empty</p></div>

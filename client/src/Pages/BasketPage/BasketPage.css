@@ -71,6 +71,12 @@
     flex-direction: column;
 }
 
+.order-summary-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
 @media (min-width: 600px) {
     .shopping-cart-container {
         display: flex;

@@ -24,7 +24,7 @@ function Navbar() {
       setTheme('light');
     }
   }
-  
+
   const toggleMenu = ()=>{
     if(dropdown){
       setDropdown(false)
