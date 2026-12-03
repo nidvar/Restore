@@ -10,14 +10,12 @@ namespace API.Controllers
         [HttpGet]
         public async Task<ActionResult<List<Product>>> GetProducts()
         {
-            System.Console.WriteLine("Async !!!!!!!!!!!!!!!!!");
             return await context.Products.ToListAsync();
         }
 
         [HttpGet("{id}")]
         public async Task<ActionResult<Product>> GetProduct(int id)
         {
-            System.Console.WriteLine("async single !!!!!!!!!!!!!!!!");
             var product = await context.Products.FindAsync(id);
             if(product ==null) return NotFound();
             return product;
