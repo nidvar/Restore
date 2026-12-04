@@ -1,4 +1,4 @@
-export type productItemType = {
+export type ProductItemType = {
     id: number;
     name: string;
     brand: string;
