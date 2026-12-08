@@ -15,19 +15,11 @@ function ProductList() {
   const [perPage, setPerPage] = useState<PerPage>(8);
   const [noPgs, setNoPgs] = useState(1);
   const [search, setSearch] = useState<string>("");
+  const [totalItems, setTotalItems] = useState(0);
 
   const handleSort = (e: Sort) => {
     setSort(e);
   };
-
-  const handlePagination = (products: ProductItemType[])=>{
-    const length = products.length;
-    let pages = 1;
-    if(length && length > 8){
-      pages = Math.ceil(products.length / perPage);
-    }
-    setNoPgs(pages);
-  }
 
   const returnParams = ()=>{
     return new URLSearchParams({
@@ -43,7 +35,8 @@ function ProductList() {
     const response = await fetch(url);
     const data = await response.json();
     setProducts(data.products);
-    handlePagination(data);
+    setTotalItems(data.totalItems);
+    setNoPgs(Math.ceil(totalItems/perPage));
   };
 
   useEffect(() => {
@@ -52,9 +45,9 @@ function ProductList() {
 
   useEffect(() => {
     if(products){
-      handlePagination(products);
+      setNoPgs(Math.ceil(totalItems/perPage));
     }
-  }, [perPage]);
+  }, [perPage, totalItems]);
 
   return (
     <>
