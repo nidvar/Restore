@@ -29,27 +29,26 @@ function ProductList() {
     setNoPgs(pages);
   }
 
-  const searchResults = async () => {
-    const url = "https://localhost:5001/api/products/search?searchQuery=" + search + "&" + sort
+  const returnParams = ()=>{
+    return new URLSearchParams({
+      orderBy: sort,
+      perPage: perPage.toString(),
+      currentPage: "1",
+      searchQuery: search,
+    });
+  }
+
+  const grabData = async () => {
+    const url = `https://localhost:5001/api/products?${returnParams()}`;
     const response = await fetch(url);
     const data = await response.json();
-    setProducts(data);
-  }
-
-  const grabData = async ()=>{
-    const response = await fetch("https://localhost:5001/api/products" + "?" + sort);
-    const data = await response.json();
-    setProducts(data);
+    setProducts(data.products);
     handlePagination(data);
-  }
+  };
 
   useEffect(() => {
-    if(search == ""){
-      grabData();
-    }else{
-      searchResults();
-    }
-  }, [sort]);
+    grabData();
+  }, [sort, perPage]);
 
   useEffect(() => {
     if(products){
@@ -68,8 +67,8 @@ function ProductList() {
             onChange={function(e){handleSort(e.target.value as Sort)}}
           >
             <option value=""></option>
-            <option value="orderBy=asc">Lowest price</option>
-            <option value="orderBy=desc">Highest price</option>
+            <option value="asc">Lowest price</option>
+            <option value="desc">Highest price</option>
           </select>
         </label>
         <br /><br />
@@ -79,7 +78,7 @@ function ProductList() {
             type="text"
             onChange={function(e){setSearch(e.target.value)}}
           />
-          <button className="button" onClick={function(){searchResults()}}>SEARCH</button>
+          <button className="button" onClick={function(){grabData()}}>SEARCH</button>
         </div>
         <br />
         <label>

@@ -7,56 +7,53 @@ namespace API.Controllers
 {
     public class ProductsController(StoreContext context) : BaseApiController
     {
-        [HttpGet]
-        public async Task<ActionResult<List<Product>>> GetProducts(string? orderBy, int? perPage, int? currentPage)
+        private async Task<ActionResult> ProductsQuery(IQueryable<Product> productEntity, string? orderBy, int perPage, int currentPage, string? searchQuery)
         {
+            var totalItems = await productEntity.CountAsync();
+            var pageNo = currentPage-1;
+            var pagesToSkip = pageNo * totalItems/perPage;
+
             if(orderBy == "asc")
             {
-                var asc = await context.Products
-                .OrderBy(p => p.Price)
-                .ToListAsync();
-                return asc;
-            }else if(orderBy == "desc")
-            {
-                var desc = await context.Products
-                .OrderByDescending(p => p.Price)
-                .ToListAsync();
-                return desc;
+                productEntity = productEntity
+                .OrderBy(p => p.Price);
             }
-            else
+
+            if(orderBy == "desc")
             {
-                return await context.Products.ToListAsync();
+                productEntity = productEntity
+                .OrderByDescending(p => p.Price);
             }
+
+            if (!string.IsNullOrWhiteSpace(searchQuery))
+            {
+                productEntity = productEntity.Where(p=>p.Name.ToLower().Contains(searchQuery));
+            }
+
+            var products = await productEntity.Skip(pagesToSkip)
+                .Take(perPage)
+                .ToListAsync();
+
+            return Ok(new
+            {
+                products,
+                totalItems
+            });
         }
 
-        [HttpGet("search")]
-        public async Task<ActionResult<List<Product>>> GetSearchedProducts(string? orderBy, int? perPage, int? currentPage, string searchQuery)
+        [HttpGet]
+        public async Task<ActionResult<List<Product>>> GetProducts(string? orderBy, int perPage, int currentPage, string? searchQuery)
         {
-            if(string.IsNullOrEmpty(searchQuery)) return await context.Products.ToListAsync();
-            var lowerCaseSearchTerm = searchQuery.Trim().ToLower();
-            System.Console.WriteLine(lowerCaseSearchTerm);
+            var lowerCaseSearchTerm = searchQuery?.Trim().ToLower() ?? "";
+            var product = context.Products.AsQueryable();
 
-            if(orderBy == "asc")
-            {
-                var asc = await context.Products
-                .Where(p=>p.Name.ToLower().Contains(lowerCaseSearchTerm))
-                .OrderBy(p => p.Price)
-                .ToListAsync();
-                return asc;
-            }else if(orderBy == "desc")
-            {
-                var desc = await context.Products
-                .Where(p=>p.Name.ToLower().Contains(lowerCaseSearchTerm))
-                .OrderByDescending(p => p.Price)
-                .ToListAsync();
-                return desc;
-            }
-            else
-            {
-                return await context.Products
-                .Where(p=>p.Name.ToLower().Contains(lowerCaseSearchTerm))
-                .ToListAsync();
-            }
+            return await ProductsQuery(
+                product,
+                orderBy,
+                perPage,
+                currentPage,
+                lowerCaseSearchTerm
+            );
         }
 
         [HttpGet("id={id}")]
