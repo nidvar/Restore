@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState } from "react";
 import type { ProductItemType } from "./Product.type";
 import ProductCard from './ProductCard';
@@ -5,14 +6,15 @@ import Pagination from "../Pagination/Pagination";
 
 import './ProductsList.css';
 
-type Sort = "lowest" | "highest" | "default";
+type Sort = string;
 type PerPage = number;
 
 function ProductList() {
   const [products, setProducts] = useState<ProductItemType[]>();
-  const [sort, setSort] = useState<Sort>("default");
+  const [sort, setSort] = useState<Sort>("");
   const [perPage, setPerPage] = useState<PerPage>(8);
   const [noPgs, setNoPgs] = useState(1);
+  const [search, setSearch] = useState<string>("");
 
   const handleSort = (e: Sort) => {
     setSort(e);
@@ -27,20 +29,30 @@ function ProductList() {
     setNoPgs(pages);
   }
 
+  const searchResults = async () => {
+    const url = "https://localhost:5001/api/products/search?searchQuery=" + search + "&" + sort
+    const response = await fetch(url);
+    const data = await response.json();
+    setProducts(data);
+  }
+
+  const grabData = async ()=>{
+    const response = await fetch("https://localhost:5001/api/products" + "?" + sort);
+    const data = await response.json();
+    setProducts(data);
+    handlePagination(data);
+  }
+
   useEffect(() => {
-    fetch("https://localhost:5001/api/products")
-      .then((res) => {
-        return res.json();
-      })
-      .then((res) => {
-        setProducts(res);
-        handlePagination(res);
-      });
-  }, []);
+    if(search == ""){
+      grabData();
+    }else{
+      searchResults();
+    }
+  }, [sort]);
 
   useEffect(() => {
     if(products){
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       handlePagination(products);
     }
   }, [perPage]);
@@ -55,12 +67,21 @@ function ProductList() {
             value={sort}
             onChange={function(e){handleSort(e.target.value as Sort)}}
           >
-            <option value="default"></option>
-            <option value="lowest">Lowest price</option>
-            <option value="highest">Highest price</option>
+            <option value=""></option>
+            <option value="orderBy=asc">Lowest price</option>
+            <option value="orderBy=desc">Highest price</option>
           </select>
         </label>
         <br /><br />
+        <div className="flex gap-10">
+          <input 
+            value={search}
+            type="text"
+            onChange={function(e){setSearch(e.target.value)}}
+          />
+          <button className="button" onClick={function(){searchResults()}}>SEARCH</button>
+        </div>
+        <br />
         <label>
           Results per page:{" "}
           <select

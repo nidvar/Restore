@@ -1,11 +1,11 @@
 import { Link } from 'react-router';
-import type {productItemType} from './Product.type';
+import type {ProductItemType} from './Product.type';
 
 import './ProductCard.css';
 
-function App({productItem}: {productItem:productItemType}) {
+function App({productItem}: {productItem:ProductItemType}) {
   return (
-    <Link to={"/catalog/" + productItem.id}>
+    <Link to={"/catalog/" + "id=" +productItem.id}>
       <div key={productItem.id} className="product-card">
         <img src={productItem.pictureUrl} />
         <div className='product-description semi-bold'>
