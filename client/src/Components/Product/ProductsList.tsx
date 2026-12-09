@@ -16,6 +16,7 @@ function ProductList() {
   const [noPgs, setNoPgs] = useState(1);
   const [search, setSearch] = useState<string>("");
   const [totalItems, setTotalItems] = useState(0);
+  const [currentPage, setCurrentPage] = useState("1");
 
   const handleSort = (e: Sort) => {
     setSort(e);
@@ -25,7 +26,7 @@ function ProductList() {
     return new URLSearchParams({
       orderBy: sort,
       perPage: perPage.toString(),
-      currentPage: "1",
+      currentPage: currentPage,
       searchQuery: search,
     });
   }
@@ -34,14 +35,19 @@ function ProductList() {
     const url = `https://localhost:5001/api/products?${returnParams()}`;
     const response = await fetch(url);
     const data = await response.json();
+
     setProducts(data.products);
     setTotalItems(data.totalItems);
-    setNoPgs(Math.ceil(totalItems/perPage));
+    setNoPgs(Math.ceil(data.totalItems/perPage));
   };
+
+  const changePage = (page:number | string)=>{
+    setCurrentPage(page.toString());
+  }
 
   useEffect(() => {
     grabData();
-  }, [sort, perPage]);
+  }, [sort, perPage, currentPage]);
 
   useEffect(() => {
     if(products){
@@ -99,7 +105,7 @@ function ProductList() {
             </> : null
         }
       </div>
-      <Pagination pgs={noPgs} currentPage={1}/>
+      <Pagination pgs={noPgs} currentPage={Number(currentPage)} changePage={changePage} />
     </>
   )
 }

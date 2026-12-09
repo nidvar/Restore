@@ -1,9 +1,16 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import './Pagination.css';
 
-function Pagination({pgs, currentPage}: {pgs: number; currentPage: number}) {
+type PaginationType = {
+  pgs: number;
+  currentPage: number;
+  changePage: (page: number | string)=>void;
+}
+
+function Pagination({pgs, currentPage, changePage}: PaginationType) {
 
   const [pages, setPages] = useState<number[]>();
 
@@ -12,7 +19,6 @@ function Pagination({pgs, currentPage}: {pgs: number; currentPage: number}) {
     for(let i=1; i<=pgs; i++){
       arr.push(i);
     };
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPages(arr);
   }, [pgs])
 
@@ -22,7 +28,11 @@ function Pagination({pgs, currentPage}: {pgs: number; currentPage: number}) {
       {
         pages?.map((item)=>{
           return (
-            <div className={item === currentPage? "current-page page-number-container":'page-number-container'} key={item}>
+            <div 
+              className={item === currentPage? "current-page page-number-container":'page-number-container'} 
+              key={item} 
+              onClick={function(){changePage(item.toString());}}
+            >
               <p>{item}</p>
             </div>
           )

@@ -9,10 +9,6 @@ namespace API.Controllers
     {
         private async Task<ActionResult> ProductsQuery(IQueryable<Product> productEntity, string? orderBy, int perPage, int currentPage, string? searchQuery)
         {
-            var totalItems = await productEntity.CountAsync();
-            var pageNo = currentPage-1;
-            var pagesToSkip = pageNo * totalItems/perPage;
-
             if(orderBy == "asc")
             {
                 productEntity = productEntity
@@ -29,6 +25,10 @@ namespace API.Controllers
             {
                 productEntity = productEntity.Where(p=>p.Name.ToLower().Contains(searchQuery));
             }
+
+            var totalItems = await productEntity.CountAsync();
+            var pageNo = currentPage-1;
+            var pagesToSkip = pageNo * totalItems/perPage;
 
             var products = await productEntity.Skip(pagesToSkip)
                 .Take(perPage)
