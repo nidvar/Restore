@@ -27,10 +27,10 @@ namespace API.Controllers
             }
 
             var totalItems = await productEntity.CountAsync();
-            var pageNo = currentPage-1;
-            var pagesToSkip = pageNo * totalItems/perPage;
+            var pagesToSkip = perPage * (currentPage-1);
 
-            var products = await productEntity.Skip(pagesToSkip)
+            var products = await productEntity
+                .Skip(pagesToSkip)
                 .Take(perPage)
                 .ToListAsync();
 
