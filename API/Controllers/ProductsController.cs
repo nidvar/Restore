@@ -7,7 +7,7 @@ namespace API.Controllers
 {
     public class ProductsController(StoreContext context) : BaseApiController
     {
-        private async Task<ActionResult> ProductsQuery(IQueryable<Product> productEntity, string? orderBy, int perPage, int currentPage, string? searchQuery)
+        private async Task<ActionResult> ProductsQuery(IQueryable<Product> productEntity, string? orderBy, int perPage, int currentPage, string? searchQuery, string? type)
         {
             if(orderBy == "asc")
             {
@@ -26,6 +26,11 @@ namespace API.Controllers
                 productEntity = productEntity.Where(p=>p.Name.ToLower().Contains(searchQuery));
             }
 
+            if (!string.IsNullOrWhiteSpace(type))
+            {
+                productEntity = productEntity.Where(p=>p.Type.ToLower().Contains(type));
+            }
+
             var totalItems = await productEntity.CountAsync();
             var pagesToSkip = perPage * (currentPage-1);
 
@@ -42,7 +47,7 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<Product>>> GetProducts(string? orderBy, int perPage, int currentPage, string? searchQuery)
+        public async Task<ActionResult<List<Product>>> GetProducts(string? orderBy, int perPage, int currentPage, string? searchQuery, string? type)
         {
             var lowerCaseSearchTerm = searchQuery?.Trim().ToLower() ?? "";
             var product = context.Products.AsQueryable();
@@ -52,7 +57,8 @@ namespace API.Controllers
                 orderBy,
                 perPage,
                 currentPage,
-                lowerCaseSearchTerm
+                lowerCaseSearchTerm,
+                type
             );
         }
 

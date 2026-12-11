@@ -5,22 +5,22 @@ import ProductCard from './ProductCard';
 import Pagination from "../Pagination/Pagination";
 
 import './ProductsList.css';
+import Select from "../Select/Select";
+import { Search } from "lucide-react";
 
 type Sort = string;
+type Type = string;
 type PerPage = number;
 
 function ProductList() {
   const [products, setProducts] = useState<ProductItemType[]>();
   const [sort, setSort] = useState<Sort>("");
+  const [type, setType] = useState<Type>("");
   const [perPage, setPerPage] = useState<PerPage>(8);
   const [noPgs, setNoPgs] = useState(1);
   const [search, setSearch] = useState<string>("");
   const [totalItems, setTotalItems] = useState(0);
   const [currentPage, setCurrentPage] = useState("1");
-
-  const handleSort = (e: Sort) => {
-    setSort(e);
-  };
 
   const returnParams = ()=>{
     return new URLSearchParams({
@@ -28,6 +28,7 @@ function ProductList() {
       perPage: perPage.toString(),
       currentPage: currentPage,
       searchQuery: search,
+      type: type
     });
   }
 
@@ -47,7 +48,7 @@ function ProductList() {
 
   useEffect(() => {
     grabData();
-  }, [sort, perPage, currentPage]);
+  }, [sort, perPage, currentPage, type]);
 
   useEffect(() => {
     if(products){
@@ -55,45 +56,55 @@ function ProductList() {
     }
   }, [perPage, totalItems]);
 
+  useEffect(() => {
+    setCurrentPage("1");
+  }, [type, perPage]);
+
   return (
     <>
       <br />
       <div>
-        <label>
-          Sort by:{" "}
-          <select
-            value={sort}
-            onChange={function(e){handleSort(e.target.value as Sort)}}
+        <div className="search-container">
+          <form
+            className="search-container"
+            onSubmit={(e) => {
+              e.preventDefault();
+              grabData();
+            }}
           >
-            <option value=""></option>
-            <option value="asc">Lowest price</option>
-            <option value="desc">Highest price</option>
-          </select>
-        </label>
-        <br /><br />
-        <div className="flex gap-10">
           <input 
             value={search}
             type="text"
             onChange={function(e){setSearch(e.target.value)}}
           />
-          <button className="button" onClick={function(){grabData()}}>SEARCH</button>
+          <div className="search-icon-container">
+            <button onClick={function(){grabData()}}><Search size={16} /></button>
+          </div>
+          </form>
         </div>
         <br />
-        <label>
-          Results per page:{" "}
-          <select
-            value={perPage}
-            onChange={(e) => setPerPage(Number(e.target.value))}
-          >
-            <option value={8}>{8}</option>
-            <option value={16}>{16}</option>
-            <option value={24}>{24}</option>
-          </select>
-        </label>
       </div>
-
       <div className="products-list">
+        <div className="filter-container">
+          <label>Sort:</label>
+          <Select 
+            selectItems={["Lowest price", "Highest price" ]} 
+            selectKeyValue={["asc", "desc" ]} 
+            grabSelectOption={function(e){setSort(e)}} 
+          />
+          <label>Type:</label>
+          <Select 
+            selectItems={["All", "Boards", "Hats", "Gloves", "Boots"]} 
+            selectKeyValue={["", "board", "hat", "glove", "boot"]} 
+            grabSelectOption={function(e){setType(e)}} 
+          />
+          <label>Show: </label>
+          <Select 
+            selectItems={["8", "16", "24"]} 
+            selectKeyValue={["8", "16", "24"]} 
+            grabSelectOption={function(e){setPerPage(Number(e))}} 
+          />
+        </div>
         {
           products ?
             <>
