@@ -20,6 +20,7 @@
     justify-content: space-between;
     max-width: 600px;
     width: 100%;
+    background-color: whitesmoke;
 }
 
 .shopping-cart-description-container {
@@ -71,6 +72,7 @@
     max-height: 150px;
     display: flex;
     flex-direction: column;
+    background-color: whitesmoke;
 }
 
 .order-summary-container {

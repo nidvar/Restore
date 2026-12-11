@@ -9,7 +9,6 @@
 
 .page {
   padding: 16px;
-  background-color: whitesmoke;
 }
 
 .flex {
@@ -63,7 +62,6 @@
   align-items: center;
   margin: auto;
   max-width: 1200px;
-  background-color: white;
 }
 
 .desktop {
@@ -108,6 +106,10 @@
 }
 
 /* COLORS */
+
+h1 {
+  color: var(--color);
+}
 
 .light-blue {
   color: skyblue;

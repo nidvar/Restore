@@ -32,6 +32,8 @@
     padding: 10px;
     gap: 10px;
     cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .nav-items-container {
