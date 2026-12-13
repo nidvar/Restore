@@ -7,6 +7,7 @@
     color: var(--color);
     box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
     background-color: var(--product-card-bg);
+    min-height: 380px;
 }
 
 .product-description {
