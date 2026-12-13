@@ -1,3 +1,4 @@
+
 using System;
 using API.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -221,6 +222,60 @@ public class DbInitializer
                 QuantityInStock = 100
             },
         };
+
+        // Generate 4 unique variations for every original product.
+
+        var namePrefixes = new[]
+        {
+            "Premium", "Classic", "Ultra", "Pro",
+            "Elite", "Advanced", "Essential", "Limited",
+            "Urban", "Performance", "Vintage", "Sport",
+            "Dynamic", "Extreme", "Modern", "Signature"
+        };
+
+        var descriptions = new[]
+        {
+            "Designed for everyday comfort and reliable performance.",
+            "A premium product featuring quality materials and modern styling.",
+            "Perfect for professionals and enthusiasts looking for quality.",
+            "Combines excellent durability with a contemporary design.",
+            "A versatile choice for everyday use and special occasions.",
+            "Built with attention to detail and long-lasting quality.",
+            "Experience a modern design with outstanding functionality.",
+            "A stylish addition to any collection, combining comfort and quality.",
+            "Designed to deliver excellent value and dependable performance.",
+            "A carefully crafted product made for modern lifestyles."
+        };
+
+        var duplicates = products
+            .SelectMany((product, index) =>
+                Enumerable.Range(1, 4).Select(copy =>
+                {
+                    var uniqueNumber = index * 4 + copy;
+
+                    return new Product
+                    {
+                        Name = $"{namePrefixes[(uniqueNumber - 1) % namePrefixes.Length]} {product.Name} {uniqueNumber}",
+
+                        Description = descriptions[
+                            (uniqueNumber - 1) % descriptions.Length
+                        ],
+
+                        Price = product.Price + (uniqueNumber * 137),
+
+                        PictureUrl = product.PictureUrl,
+
+                        Brand = product.Brand,
+
+                        Type = product.Type,
+
+                        QuantityInStock = 10 + (uniqueNumber * 7)
+                    };
+                }))
+            .ToList();
+
+        // Add generated products to the original list.
+        products.AddRange(duplicates);
 
         context.Products.AddRange(products);
 

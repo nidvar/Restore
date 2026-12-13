@@ -14,7 +14,6 @@ export function GlobalStateProvider({ children }: GlobalStateProviderProps) {
   const [quantity, setQuantity] = useState(0);
 
   const getBasketData = async () => {
-    console.log("getting data")
     const data = await getBasket();
     let total = 0;
     let quantity = 0;

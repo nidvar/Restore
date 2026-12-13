@@ -1,11 +1,10 @@
 import { useContext, useEffect } from "react";
+import { Link } from "react-router";
 import { GlobalStateContext } from "../../Context/GlobalStateContext";
 import { addItemToBasket, emptyBasket, removeItemFromBasket } from "./BasketApi";
-
 import Button from "../../Components/Button/Button";
 
 import './BasketPage.css';
-import { Link } from "react-router";
 
 function ProductDetailsPage() {
   const context = useContext(GlobalStateContext);
