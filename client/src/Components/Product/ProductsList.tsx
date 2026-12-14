@@ -78,7 +78,7 @@ function ProductList() {
             onChange={function(e){setSearch(e.target.value)}}
           />
           <div className="search-icon-container">
-            <button onClick={function(){grabData()}}><Search size={16} /></button>
+            <button onClick={function(){grabData(); setCurrentPage("1")}}><Search size={16} /></button>
           </div>
           </form>
         </div>
@@ -96,7 +96,7 @@ function ProductList() {
           <Select 
             selectItems={["All", "Boards", "Hats", "Gloves", "Boots"]} 
             selectKeyValue={["", "board", "hat", "glove", "boot"]} 
-            grabSelectOption={function(e){setType(e)}} 
+            grabSelectOption={function(e){setType(e); setCurrentPage("1");}} 
           />
           <label>Show: </label>
           <Select 

@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/set-state-in-effect */
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 
 import './Pagination.css';
 
@@ -10,6 +10,29 @@ type PaginationType = {
 }
 
 function Pagination({pgs, currentPage, changePage}: PaginationType) {
+
+  const back = ()=>{
+    if(currentPage > 1){
+      changePage((currentPage - 1).toString());
+    }
+  }
+
+  const forward = ()=>{
+    if(currentPage === 1){
+      changePage((currentPage + 2).toString());
+    }
+    if(currentPage < pgs && currentPage > 1){
+      changePage((currentPage + 1).toString());
+    }
+  }
+
+  const start = ()=>{
+    changePage("1");
+  }
+
+  const end = ()=>{
+    changePage(pgs);
+  }
 
   const displayFirstNumber = ()=>{
     const displayFrstNum = ()=>{
@@ -24,11 +47,7 @@ function Pagination({pgs, currentPage, changePage}: PaginationType) {
     return (
       <div 
         className={currentPage === 1? "current-page page-number-container":'page-number-container'} 
-        onClick={function(){
-          if(currentPage > 1){
-            changePage((currentPage - 1).toString());
-          }
-        }}
+        onClick={back}
       >
         <p>{displayFrstNum()}</p>
       </div>
@@ -75,14 +94,7 @@ function Pagination({pgs, currentPage, changePage}: PaginationType) {
     return (
       <div 
         className={currentPage === pgs? "current-page page-number-container":'page-number-container'} 
-        onClick={function(){
-          if(currentPage === 1){
-            changePage((currentPage + 2).toString());
-          }
-          if(currentPage < pgs && currentPage > 1){
-            changePage((currentPage + 1).toString());
-          }
-        }}
+        onClick={forward}
       >
         <p>{displayLstNum()}</p>
       </div>
@@ -90,20 +102,39 @@ function Pagination({pgs, currentPage, changePage}: PaginationType) {
   }
 
   const displayPages = ()=>{
-    return (
-      <div className="flex gap-10">
-        {displayFirstNumber()}
-        {displayMiddleNumber()}
-        {displayLastNumber()}
-      </div>
-    )
+      if(pgs === 1 || pgs === 0){
+        return (
+          <div className="flex gap-10">
+            <div className='current-page page-number-container' >
+              <p>1</p>
+            </div>
+          </div>
+        )
+      }else{
+        return (
+          <div className="flex gap-10">
+            {displayFirstNumber()}
+            {displayMiddleNumber()}
+            {displayLastNumber()}
+            {
+              pgs > 3 && currentPage != pgs?
+                <div className={'page-number-container'}>
+                  <p>...</p>
+                </div>:
+                null
+            }
+          </div>
+        )
+      }
   }
 
   return (
     <div className="pagination-container">
-      <ChevronLeft className="pagination-chevron"/>
+      <ChevronsLeft className="pagination-chevron" onClick={start} />
+      <ChevronLeft className="pagination-chevron" onClick={back} />
       {displayPages()}
-      <ChevronRight className="pagination-chevron"/>
+      <ChevronRight className="pagination-chevron" onClick={forward} />
+      <ChevronsRight className="pagination-chevron" onClick={end} />
     </div>
   )
 }
