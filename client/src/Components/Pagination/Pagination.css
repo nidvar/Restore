@@ -3,20 +3,24 @@
     align-items: center;
     gap: 8px;
     padding: 12px;
-    color: rgb(218, 218, 218);
+    color: rgb(151, 150, 150);
 }
 
 .page-number-container {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4px 8px;
     border-radius: 2px;
+    padding: 4px 8px;
+    background-color: inherit;
+    border: none;
     cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    color: rgb(151, 150, 150);
 }
 
 .pagination-chevron {
-    color: rgb(218, 218, 218);
     cursor: pointer;
 }
 

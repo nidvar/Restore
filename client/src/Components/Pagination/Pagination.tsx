@@ -45,12 +45,12 @@ function Pagination({pgs, currentPage, changePage}: PaginationType) {
       }
     }
     return (
-      <div 
+      <button 
         className={currentPage === 1? "current-page page-number-container":'page-number-container'} 
         onClick={back}
       >
-        <p>{displayFrstNum()}</p>
-      </div>
+        {displayFrstNum()}
+      </button>
     )
   }
 
@@ -65,7 +65,7 @@ function Pagination({pgs, currentPage, changePage}: PaginationType) {
       }
     }
     return (
-      <div 
+      <button 
         className={currentPage === 1 || currentPage === pgs? "page-number-container":'current-page page-number-container'} 
         onClick={function(){
           if(currentPage === 1){
@@ -76,8 +76,8 @@ function Pagination({pgs, currentPage, changePage}: PaginationType) {
           }
         }}
       >
-        <p>{displayMidNum()}</p>
-      </div>
+        {displayMidNum()}
+      </button>
     )
   }
 
@@ -92,22 +92,20 @@ function Pagination({pgs, currentPage, changePage}: PaginationType) {
       }
     }
     return (
-      <div 
+      <button 
         className={currentPage === pgs? "current-page page-number-container":'page-number-container'} 
         onClick={forward}
       >
-        <p>{displayLstNum()}</p>
-      </div>
+        {displayLstNum()}
+      </button>
     )
   }
 
   const displayPages = ()=>{
       if(pgs === 1 || pgs === 0){
         return (
-          <div className="flex gap-10">
-            <div className='current-page page-number-container' >
-              <p>1</p>
-            </div>
+          <div className='current-page page-number-container' >
+            1
           </div>
         )
       }else{
@@ -130,11 +128,11 @@ function Pagination({pgs, currentPage, changePage}: PaginationType) {
 
   return (
     <div className="pagination-container">
-      <ChevronsLeft className="pagination-chevron" onClick={start} />
-      <ChevronLeft className="pagination-chevron" onClick={back} />
+      <ChevronsLeft className="pagination-chevron" onClick={start} strokeWidth={1} />
+      <ChevronLeft className="pagination-chevron" onClick={back} strokeWidth={1} />
       {displayPages()}
-      <ChevronRight className="pagination-chevron" onClick={forward} />
-      <ChevronsRight className="pagination-chevron" onClick={end} />
+      <ChevronRight className="pagination-chevron" onClick={forward} strokeWidth={1} />
+      <ChevronsRight className="pagination-chevron" onClick={end} strokeWidth={1} />
     </div>
   )
 }
