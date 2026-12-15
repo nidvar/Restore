@@ -7,12 +7,14 @@
     color: var(--color);
     box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
     background-color: var(--product-card-bg);
-    min-height: 380px;
+    height: 370px;
 }
 
 .product-description {
     display: flex;
     flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
     gap: 10px;
     padding: 12px 8px;
 }
