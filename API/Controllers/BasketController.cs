@@ -13,7 +13,7 @@ public class BasketController(StoreContext context): BaseApiController
     public async Task<ActionResult<BasketDto>> GetBasket()
     {
         var basket = await RetrieveBasket();
-        if(basket == null) return NoContent();
+        if (basket == null) return new JsonResult(new {});
         return basket.ToDto();
     }
 

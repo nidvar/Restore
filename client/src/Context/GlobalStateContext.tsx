@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { BasketType } from "../Types";
+import type { BasketType, UserType } from "../Types";
 
 type GlobalStateContextType = {
   globalBasket: BasketType | undefined;
@@ -7,6 +7,8 @@ type GlobalStateContextType = {
   getBasketData: ()=> void;
   quantity: number;
   totalCost: number;
+  user: UserType | undefined;
+  logout: ()=> void;
 };
 
 export const GlobalStateContext = createContext<GlobalStateContextType | undefined>(undefined);

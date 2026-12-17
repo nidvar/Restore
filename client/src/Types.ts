@@ -12,3 +12,8 @@ export type ItemType = {
   type: string;
   quantity: number;
 };
+
+export type UserType = {
+  email: string;
+  userName: string;
+};

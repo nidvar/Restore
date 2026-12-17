@@ -15,6 +15,23 @@ function RegisterPage() {
   const [passwordError, setPasswordError] = useState(false);
   const [confirmPwdError, setConfirmPwdError] = useState(false);
 
+  const register = async ()=>{
+    const response = await fetch(`https://localhost:5001/api/register`,{
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
+    const data = await response.json();
+    console.log(data);
+    return data;
+  }
+
   const handleSubmit = (e: { preventDefault: () => void; })=>{
     e.preventDefault();
     setEmailError(false);
@@ -33,6 +50,7 @@ function RegisterPage() {
     if(password != confirmPwd){
       setConfirmPwdError(true);
     }
+    register();
   }
 
   return (
@@ -43,7 +61,7 @@ function RegisterPage() {
           <Input type="email" label="Email" errorMessage="Field cannot be empty" error={emailError} grabData={setEmail} />
           <Input type="password" label="Password" errorMessage="Field cannot be empty" error={passwordError} grabData={setPassword} />
           <Input type="password" label="Confirm password" errorMessage="Passwords do not match" error={confirmPwdError} grabData={setConfirmPwd} />
-          <Button buttonText="Register"></Button>
+          <Button buttonText="Register" fn={function(){}}></Button>
         </form>
         <div className='mt-10 p-10'>
           Already have an account? <Link to='/login' className='link'>Login</Link>

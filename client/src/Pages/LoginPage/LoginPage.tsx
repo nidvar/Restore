@@ -11,7 +11,7 @@ function LoginPage() {
   const [emailError, setEmailError] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
 
-  const handleSubmit = (e: { preventDefault: () => void; })=>{
+  const handleSubmit = async (e: { preventDefault: () => void; })=>{
     e.preventDefault();
     setEmailError(false);
     setPasswordError(false);
@@ -24,6 +24,21 @@ function LoginPage() {
     if(password == ''){
       setPasswordError(true);
     }
+
+    const response = await fetch(`https://localhost:5001/api/login?useCookies=true`,{
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email,
+          password: password
+        })
+    });
+    const data = await response.json();
+    console.log(data);
+    return data;
   }
 
   return (
@@ -33,7 +48,7 @@ function LoginPage() {
         <form className='login-form' onSubmit={handleSubmit}>
           <Input type="email" label="Email" errorMessage="Email error" error={emailError} grabData={setEmail} />
           <Input type="password" label="Password" errorMessage="Field cannot be empty" error={passwordError} grabData={setPassword} />
-          <Button buttonText="Login"></Button>
+          <Button buttonText="Login" fn={function(){}}></Button>
         </form>
         <div className='mt-10 p-10'>
           Don't have an account? <Link to='/register' className='link'>Register</Link>
