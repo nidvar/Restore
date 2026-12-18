@@ -19,17 +19,18 @@ export function GlobalStateProvider({ children }: GlobalStateProviderProps) {
   const getUserInfo = async ()=>{
     try {
       const response = await fetch("https://localhost:5001/api/account/user-info", {
-          credentials: "include"
+        credentials: "include"
       });
       if (response.status === 204) {
-          return;
+        return;
       }
 
       if (!response.ok) {
-          throw new Error(`HTTP error: ${response.status}`);
+        throw new Error(`HTTP error: ${response.status}`);
       }
 
       const data = await response.json();
+      console.log(data);
       setUser(data);
     } catch (error) {
       console.log(error)

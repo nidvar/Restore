@@ -1,11 +1,15 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useContext, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import Button from '../../Components/Button/Button';
 import Input from '../../Components/Input/Input';
+import { GlobalStateContext } from '../../Context/GlobalStateContext';
 
 import './RegisterPage.css';
 
 function RegisterPage() {
+
+  const context = useContext(GlobalStateContext);
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -52,6 +56,12 @@ function RegisterPage() {
     }
     register();
   }
+
+  useEffect(()=>{
+    if(context?.user?.email){
+      navigate('/')
+    }
+  }, [context?.user?.email, navigate])
 
   return (
     <div className='page'>

@@ -1,6 +1,5 @@
 import { useContext, useState } from 'react';
 import { GlobalStateContext } from '../../Context/GlobalStateContext';
-import Button from '../Button/Button';
 import { Menu, Moon, ShoppingBasketIcon, Sun } from 'lucide-react';
 import { Link } from 'react-router';
 
@@ -45,7 +44,7 @@ function Navbar() {
           <div className='desktop nav-items-container'>
             {
               context?.user?
-              <Button buttonText='LOGOUT' fn={context?.logout}></Button>:
+              <Link to='/account'>USER</Link>:
               <Link to="/login">LOGIN</Link>
             }
             <Link to="/catalog">CATALOG</Link>
