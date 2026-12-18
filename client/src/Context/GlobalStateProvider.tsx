@@ -56,8 +56,8 @@ export function GlobalStateProvider({ children }: GlobalStateProviderProps) {
   const logout = async ()=>{
     try {
       const response = await fetch("https://localhost:5001/api/account/logout", {
-          credentials: "include",
-          method: "POST"
+        credentials: "include",
+        method: "POST"
       });
       const data = await response.json();
       console.log(data);
@@ -73,9 +73,9 @@ export function GlobalStateProvider({ children }: GlobalStateProviderProps) {
     }
     fn();
   }, []);
-  
+
   return (
-    <GlobalStateContext.Provider value={{ globalBasket, setGlobalBasket, totalCost, quantity, getBasketData, user, logout }}>
+    <GlobalStateContext.Provider value={{ globalBasket, setGlobalBasket, totalCost, quantity, getBasketData, user, logout, setUser, getUserInfo }}>
       {children}
     </GlobalStateContext.Provider>
   );

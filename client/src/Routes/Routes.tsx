@@ -17,15 +17,15 @@ export const router = createBrowserRouter([
         element: <App />,
         children: [
             {path: '', element: <HomePage />},
-            {path: '/catalog', element: <CatalogPage />},
-            {path: '/catalog/:id', element: <ProductDetailsPage />},
-            {path: '/basket', element: <BasketPage />},
-            {path: '/checkout', element: <CheckoutPage />},
-            {path: '/login', element: <LoginPage />},
-            {path: '/register', element: <Register />},
-            {path: '/account', element: <AccountPage />},
-            {path: '/errortest', element: <ErrorTestPage />},
-            {path: '/error/:id', element: <ErrorPage />},
+            {path: 'catalog', element: <CatalogPage />},
+            {path: 'catalog/:id', element: <ProductDetailsPage />},
+            {path: 'basket', element: <BasketPage />},
+            {path: 'checkout', element: <CheckoutPage />},
+            {path: 'login', element: <LoginPage />},
+            {path: 'register', element: <Register />},
+            {path: 'account', element: <AccountPage />},
+            {path: 'errortest', element: <ErrorTestPage />},
+            {path: 'error/:id', element: <ErrorPage />},
         ]
     }
 ])

@@ -2,9 +2,10 @@ import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import Button from '../../Components/Button/Button';
 import Input from '../../Components/Input/Input';
+import { GlobalStateContext } from '../../Context/GlobalStateContext';
 
 import './LoginPage.css';
-import { GlobalStateContext } from '../../Context/GlobalStateContext';
+import { tryCatchFn } from '../../Utils';
 
 function LoginPage() {
 
@@ -30,20 +31,11 @@ function LoginPage() {
       setPasswordError(true);
     }
 
-    const response = await fetch(`https://localhost:5001/api/login?useCookies=true`,{
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          email: email,
-          password: password
-        })
-    });
-    const data = await response.json();
-    console.log(data);
-    return data;
+    const result = await tryCatchFn("login?useCookies=true", "POST", true, { email: email, password: password });
+    if(result){
+      navigate('/');
+      context?.getUserInfo();
+    }
   }
 
   useEffect(()=>{

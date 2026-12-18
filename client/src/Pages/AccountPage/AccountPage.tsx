@@ -1,35 +1,45 @@
+import { useContext, useEffect } from "react";
 import Button from "../../Components/Button/Button";
+import { useNavigate } from "react-router";
+import { GlobalStateContext } from "../../Context/GlobalStateContext";
+import { tryCatchFn } from "../../Utils";
 
 function AccountPage() {
 
+  const navigate = useNavigate();
+  const context = useContext(GlobalStateContext);
+
   const deleteUserAccount = async () => {
-    try {
-      const response = await fetch(
-        "https://localhost:5001/api/account/delete-user-account",
-        {
-          method: "DELETE",
-          credentials: "include"
-        }
-      );
-
-      if (!response.ok) {
-        const error = await response.text();
-        throw new Error(error);
-      }
-
-      const data = await response.json();
-      console.log(data);
-
-    } catch (error) {
-      console.error(error);
+    const result = await tryCatchFn("account/delete-user-account", "DELETE");
+    if(result){
+      context?.setUser(undefined);
+      navigate('/');
     }
   };
+
+  const logOut = async () => {
+    const result = await tryCatchFn("account/logout", "POST");
+    if(result){
+      context?.setUser(undefined);
+      navigate('/');
+    }
+  };
+
+  useEffect(()=>{
+    if(!context?.user?.email){
+      navigate('/');
+    }
+  }, [context?.user?.email, navigate])
 
   return (
     <div className="page">
       <div className="page-container">
         <h1>Account</h1>
-        <Button buttonText="Delete Account" fn={deleteUserAccount}></Button>
+        <br /><br />
+        <div className="flex gap-10">
+          <Button buttonText="Logout" fn={logOut}></Button>
+          <Button buttonText="Delete Account" fn={deleteUserAccount}></Button>
+        </div>
       </div>
     </div>
   )

@@ -9,6 +9,8 @@ type GlobalStateContextType = {
   totalCost: number;
   user: UserType | undefined;
   logout: ()=> void;
+  setUser: React.Dispatch<React.SetStateAction<UserType | undefined>>;
+  getUserInfo: ()=> void;
 };
 
 export const GlobalStateContext = createContext<GlobalStateContextType | undefined>(undefined);

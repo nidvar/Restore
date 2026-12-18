@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import Button from '../../Components/Button/Button';
 import Input from '../../Components/Input/Input';
 import { GlobalStateContext } from '../../Context/GlobalStateContext';
+import { tryCatchFn } from '../../Utils';
 
 import './RegisterPage.css';
 
@@ -19,21 +20,14 @@ function RegisterPage() {
   const [passwordError, setPasswordError] = useState(false);
   const [confirmPwdError, setConfirmPwdError] = useState(false);
 
+  const [regStatus, setRegStatus] = useState(false);
+
   const register = async ()=>{
-    const response = await fetch(`https://localhost:5001/api/register`,{
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        email: email,
-        password: password
-      })
-    });
-    const data = await response.json();
-    console.log(data);
-    return data;
+
+    const result = await tryCatchFn("register", "POST", true, {email: email, password: password});
+    if(result){
+      setRegStatus(true);
+    }
   }
 
   const handleSubmit = (e: { preventDefault: () => void; })=>{
@@ -67,15 +61,24 @@ function RegisterPage() {
     <div className='page'>
       <div className='page-container'>
         <h1>Register</h1>
-        <form className='register-form' onSubmit={handleSubmit}>
-          <Input type="email" label="Email" errorMessage="Field cannot be empty" error={emailError} grabData={setEmail} />
-          <Input type="password" label="Password" errorMessage="Field cannot be empty" error={passwordError} grabData={setPassword} />
-          <Input type="password" label="Confirm password" errorMessage="Passwords do not match" error={confirmPwdError} grabData={setConfirmPwd} />
-          <Button buttonText="Register" fn={function(){}}></Button>
-        </form>
-        <div className='mt-10 p-10'>
-          Already have an account? <Link to='/login' className='link'>Login</Link>
-        </div>
+        {
+          regStatus?
+          <div className='text-center flex-col gap-10 mt-10'>
+            <p>Registration complete</p>
+            <p>Go to <Link to='/login' className='link'>Login</Link> page</p>
+          </div>:
+          <>
+            <form className='register-form' onSubmit={handleSubmit}>
+              <Input type="email" label="Email" errorMessage="Field cannot be empty" error={emailError} grabData={setEmail} />
+              <Input type="password" label="Password" errorMessage="Field cannot be empty" error={passwordError} grabData={setPassword} />
+              <Input type="password" label="Confirm password" errorMessage="Passwords do not match" error={confirmPwdError} grabData={setConfirmPwd} />
+              <Button buttonText="Register" fn={function(){}}></Button>
+            </form>
+            <div className='mt-10 p-10'>
+              Already have an account? <Link to='/login' className='link'>Login</Link>
+            </div>
+          </>
+        }
       </div>
     </div>
   )

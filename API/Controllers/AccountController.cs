@@ -24,10 +24,7 @@ public class AccountController(SignInManager<User> signInManager): BaseApiContro
             return ValidationProblem();
         }
         await signInManager.UserManager.AddToRoleAsync(user, "Member");
-        return new JsonResult(new
-        {
-            message = "User successfully created"
-        });
+        return Ok(new{success = true});
     }
 
     [HttpGet("user-info")]
@@ -48,9 +45,8 @@ public class AccountController(SignInManager<User> signInManager): BaseApiContro
     [HttpPost("logout")]
     public async Task<ActionResult> Logout()
     {
-        System.Console.WriteLine("---------------- logging out");
         await signInManager.SignOutAsync();
-        return new JsonResult(new { message = "logged out"});
+        return Ok(new{success = true});
     }
 
     [HttpPost("address")]
@@ -113,28 +109,21 @@ public class AccountController(SignInManager<User> signInManager): BaseApiContro
 
         Console.WriteLine("DELETED USER");
 
-        return Ok(new
-        {
-            message = "Account successfully deleted."
-        });
+        return Ok(new{success = true});
     }
 
     [HttpGet("get-all-users")]
     public async Task<ActionResult> GetAllUsers()
     {
-        var allUsers = await signInManager.UserManager.Users
-            .ToListAsync();
-        return Ok(new
-        {
-            allUsers
-        });
+        var allUsers = await signInManager.UserManager.Users.ToListAsync();
+
+        return Ok(new{allUsers});
     }
 
     [HttpDelete("delete-all-users")]
     public async Task<ActionResult> DeleteAllUsers()
     {
-        var allUsers = await signInManager.UserManager.Users
-            .ToListAsync();
+        var allUsers = await signInManager.UserManager.Users.ToListAsync();
 
         foreach (var user in allUsers)
         {
@@ -155,7 +144,7 @@ public class AccountController(SignInManager<User> signInManager): BaseApiContro
             }
         }
 
-        return Ok("Deletion process completed.");
+        return Ok(new{success = true});
     }
 
 }
