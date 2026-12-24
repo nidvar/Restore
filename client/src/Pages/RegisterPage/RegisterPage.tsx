@@ -25,7 +25,6 @@ function RegisterPage() {
 
   const register = async ()=>{
     const result = await tryCatchFn("account/register", "POST", true, {email: email, password: password});
-    console.log(result);
     if(result.success === true){
       setRegStatus(true);
     }else{
@@ -56,7 +55,7 @@ function RegisterPage() {
       setConfirmPwdError(true);
     }
 
-    if(passwordError || emailError || confirmPwdError){
+    if(email == '' || password == '' || password != confirmPwd){
       return;
     }
 

@@ -30,7 +30,7 @@ function LoginPage() {
       setPasswordError(true);
     }
 
-    if(passwordError || emailError){
+    if(email == '' || password == ''){
       return;
     }
 
