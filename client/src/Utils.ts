@@ -8,13 +8,15 @@ export const tryCatchFn = async (api: string, method?: string, headers?: boolean
         }: undefined,
         body: JSON.stringify(body)
       });
-      console.log(response)
 
-      if (!response.ok) {
-        const error = await response.text();
-        throw new Error(error);
+      const x = await response.text();
+
+      console.log(x);
+
+      if(x){
+        console.log(JSON.parse(x));
       }
-      return true;
+
     } catch (error) {
       console.error(error);
     }

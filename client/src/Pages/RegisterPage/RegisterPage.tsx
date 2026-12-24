@@ -24,7 +24,7 @@ function RegisterPage() {
 
   const register = async ()=>{
 
-    const result = await tryCatchFn("register", "POST", true, {email: email, password: password});
+    const result = await tryCatchFn("account/register", "POST", true, {email: email, password: password});
     if(result){
       setRegStatus(true);
     }
