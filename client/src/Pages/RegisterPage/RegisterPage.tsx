@@ -21,12 +21,22 @@ function RegisterPage() {
   const [confirmPwdError, setConfirmPwdError] = useState(false);
 
   const [regStatus, setRegStatus] = useState(false);
+  const [registerError, setRegisterError] = useState("");
 
   const register = async ()=>{
-
     const result = await tryCatchFn("account/register", "POST", true, {email: email, password: password});
-    if(result){
+    console.log(result);
+    if(result.success === true){
       setRegStatus(true);
+    }else{
+      console.log(result);
+      if(result.errors){
+        if(result.errors.DuplicateEmail){
+          setRegisterError(result.errors.DuplicateEmail[0])
+        }
+      }else{
+        setRegisterError(result.title);
+      }
     }
   }
 
@@ -35,9 +45,6 @@ function RegisterPage() {
     setEmailError(false);
     setPasswordError(false);
     setConfirmPwdError(false);
-
-    console.log(email);
-    console.log(password);
 
     if(email == ''){
       setEmailError(true);
@@ -48,6 +55,11 @@ function RegisterPage() {
     if(password != confirmPwd){
       setConfirmPwdError(true);
     }
+
+    if(passwordError || emailError || confirmPwdError){
+      return;
+    }
+
     register();
   }
 
@@ -74,6 +86,10 @@ function RegisterPage() {
               <Input type="password" label="Confirm password" errorMessage="Passwords do not match" error={confirmPwdError} grabData={setConfirmPwd} />
               <Button buttonText="Register" fn={function(){}}></Button>
             </form>
+            {
+              registerError != ""?
+              <div className='mt-10 red'>{registerError}</div>:null
+            }
             <div className='mt-10 p-10'>
               Already have an account? <Link to='/login' className='link'>Login</Link>
             </div>

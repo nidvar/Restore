@@ -16,13 +16,12 @@ function LoginPage() {
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
+  const [loginError, setLoginError] = useState("");
 
   const handleSubmit = async (e: { preventDefault: () => void; })=>{
     e.preventDefault();
     setEmailError(false);
     setPasswordError(false);
-    console.log(email);
-    console.log(password);
 
     if(email == ''){
       setEmailError(true);
@@ -31,10 +30,17 @@ function LoginPage() {
       setPasswordError(true);
     }
 
+    if(passwordError || emailError){
+      return;
+    }
+
     const result = await tryCatchFn("login?useCookies=true", "POST", true, { email: email, password: password });
-    if(result){
+    if(result && result.success === true){
       navigate('/');
       context?.getUserInfo();
+    }else{
+      console.log(result);
+      setLoginError("Login error");
     }
   }
 
@@ -53,6 +59,10 @@ function LoginPage() {
           <Input type="password" label="Password" errorMessage="Field cannot be empty" error={passwordError} grabData={setPassword} />
           <Button buttonText="Login" fn={function(){}}></Button>
         </form>
+        {
+          loginError != ""?
+          <div className='mt-10 red'>{loginError}</div>:null
+        }
         <div className='mt-10 p-10'>
           Don't have an account? <Link to='/register' className='link'>Register</Link>
         </div>

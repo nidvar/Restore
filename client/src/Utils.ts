@@ -8,15 +8,12 @@ export const tryCatchFn = async (api: string, method?: string, headers?: boolean
         }: undefined,
         body: JSON.stringify(body)
       });
-
-      const x = await response.text();
-
-      console.log(x);
-
-      if(x){
-        console.log(JSON.parse(x));
+      if(api === "login?useCookies=true"){
+        const x = await response.text();
+        return x === ""? {success: true}:JSON.parse(x);
+      }else{
+        return await response.json();
       }
-
     } catch (error) {
       console.error(error);
     }

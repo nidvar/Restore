@@ -19,9 +19,11 @@ function AccountPage() {
 
   const logOut = async () => {
     const result = await tryCatchFn("account/logout", "POST");
-    if(result){
-      context?.setUser(undefined);
+    if(result && result.success === true){
       navigate('/');
+      context?.setUser(undefined);
+    }else{
+      console.log(result);
     }
   };
 

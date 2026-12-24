@@ -131,6 +131,10 @@ a {
   cursor: pointer;
 }
 
+.red {
+  color: red;
+}
+
 /* MOUSE */
 
 .cursor-pointer {
