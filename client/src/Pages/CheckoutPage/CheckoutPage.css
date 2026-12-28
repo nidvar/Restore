@@ -1,0 +1,10 @@
+.checkout-page {
+    min-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    width: 100%;
+    align-items: center;
+    margin: auto;
+    padding: 16px;
+}

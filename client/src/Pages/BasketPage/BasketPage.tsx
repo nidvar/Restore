@@ -1,7 +1,7 @@
 import { useContext, useEffect } from "react";
 import { Link } from "react-router";
 import { GlobalStateContext } from "../../Context/GlobalStateContext";
-import { addItemToBasket, emptyBasket, removeItemFromBasket } from "./BasketApi";
+import { addItemToBasket, emptyBasket, removeItemFromBasket } from "../API/BasketApi";
 import Button from "../../Components/Button/Button";
 
 import './BasketPage.css';

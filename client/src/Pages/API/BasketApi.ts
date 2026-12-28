@@ -1,5 +1,5 @@
 export const getBasket = async ()=>{
-    const response = await fetch("https://localhost:5001/api/basket", {
+    const response = await fetch(import.meta.env.VITE_API_URL + "basket", {
         credentials: "include"
     });
     const data = await response.json();
@@ -7,7 +7,7 @@ export const getBasket = async ()=>{
 }
 
 export const addItemToBasket = async (productId: string | number, quantity: number)=>{
-    const response = await fetch(`https://localhost:5001/api/basket?productId=${productId}&quantity=${quantity}`,{
+    const response = await fetch(`${import.meta.env.VITE_API_URL}basket?productId=${productId}&quantity=${quantity}`,{
         method: "POST",
         credentials: "include"
     });
@@ -16,7 +16,7 @@ export const addItemToBasket = async (productId: string | number, quantity: numb
 }
 
 export const removeItemFromBasket = async (productId: string | number, quantity: number)=>{
-    const response = await fetch(`https://localhost:5001/api/basket?productId=${productId}&quantity=${quantity}`,{
+    const response = await fetch(`${import.meta.env.VITE_API_URL}basket?productId=${productId}&quantity=${quantity}`,{
         method: "DELETE",
         credentials: "include"
     });
@@ -25,7 +25,7 @@ export const removeItemFromBasket = async (productId: string | number, quantity:
 }
 
 export const emptyBasket = async ()=>{
-    const response = await fetch(`https://localhost:5001/api/basket/emptybasket`,{
+    const response = await fetch(`${import.meta.env.VITE_API_URL}basket/emptybasket`,{
         method: "DELETE",
         credentials: "include"
     });

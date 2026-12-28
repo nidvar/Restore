@@ -1,0 +1,8 @@
+.checkout-address-container {
+    max-width: 600px;
+    width: 100%;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

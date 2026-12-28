@@ -1,0 +1,9 @@
+.back-arrow-button {
+    background-color: inherit;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 15px 0;
+    cursor: pointer;
+}

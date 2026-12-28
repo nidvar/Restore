@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import type { BasketType, ItemType, UserType } from "../Types";
+import type { BasketType, CustomerType, ItemType, UserType } from "../Types";
 import { GlobalStateContext } from "./GlobalStateContext";
-import { getBasket } from "../Pages/BasketPage/BasketApi";
+import { getBasket } from "../Pages/API/BasketApi";
 
-type GlobalStateProviderProps = {
-  children: ReactNode;
-};
+type GlobalStateProviderProps = {children: ReactNode;};
 
 export function GlobalStateProvider({ children }: GlobalStateProviderProps) {
 
   const [user, setUser] = useState<UserType>();
+  const [customer, setCustomer] = useState<CustomerType>();
+  const [paymentSteps, setPaymentSteps] = useState(0);
 
   const [globalBasket, setGlobalBasket] = useState<BasketType>();
   const [totalCost, setTotalCost] = useState(0);
@@ -75,7 +75,7 @@ export function GlobalStateProvider({ children }: GlobalStateProviderProps) {
   }, []);
 
   return (
-    <GlobalStateContext.Provider value={{ globalBasket, setGlobalBasket, totalCost, quantity, getBasketData, user, logout, setUser, getUserInfo }}>
+    <GlobalStateContext.Provider value={{ globalBasket, setGlobalBasket, totalCost, quantity, getBasketData, user, logout, setUser, getUserInfo, setCustomer, customer, paymentSteps, setPaymentSteps }}>
       {children}
     </GlobalStateContext.Provider>
   );

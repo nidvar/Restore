@@ -17,3 +17,10 @@ export type UserType = {
   email: string;
   userName: string;
 };
+
+export type CustomerType = {
+  email: string;
+  name: string;
+  address: string;
+  phone: string;
+};
