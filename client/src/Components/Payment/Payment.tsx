@@ -2,12 +2,14 @@ import { useContext, useState } from 'react';
 import { CardCvcElement, CardExpiryElement, CardNumberElement, Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import type { StripeCardNumberElement } from '@stripe/stripe-js';
+
 import Button from '../../Components/Button/Button';
 import Input from '../../Components/Input/Input';
 import { payments } from '../../API/PaymentsAPI';
+import { emptyBasket } from '../../API/BasketApi';
+
 import { GlobalStateContext } from '../../Context/GlobalStateContext';
 import { ArrowLeft } from 'lucide-react';
-import { emptyBasket } from '../../API/BasketApi';
 
 import './Payment.css';
 
@@ -23,6 +25,10 @@ function Payment() {
   const [nameOnCardError, setNameOnCardError] = useState(false);
 
   const [success, setSuccess] = useState("");
+
+  function clearBasketCookie() {
+    document.cookie = "basketId=; Max-Age=0; Path=/";
+  }
 
   const handlePayment = async ()=>{
     try {
@@ -57,7 +63,8 @@ function Payment() {
 
   const handleEmptyBasket = async () => {
     await emptyBasket();
-    context?.getBasketData();
+    await context?.getBasketData();
+    clearBasketCookie();
   };
 
   const handleSubmit = () => {

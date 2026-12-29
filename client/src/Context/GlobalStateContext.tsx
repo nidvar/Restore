@@ -4,7 +4,7 @@ import type { BasketType, CustomerType, UserType } from "../Types";
 type GlobalStateContextType = {
   globalBasket: BasketType | undefined;
   setGlobalBasket: React.Dispatch<React.SetStateAction<BasketType | undefined>>;
-  getBasketData: ()=> void;
+  getBasketData: () => Promise<void>;
   quantity: number;
   totalCost: number;
   user: UserType | undefined;
