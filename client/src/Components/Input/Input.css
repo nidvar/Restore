@@ -6,6 +6,8 @@
 
 .input-container input {
     height: 30px;
+    padding: 6px;
+    font-size: 14px;
 }
 
 .error-message {

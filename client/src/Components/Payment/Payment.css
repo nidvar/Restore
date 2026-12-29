@@ -7,3 +7,20 @@
     margin: 15px 0;
     cursor: pointer;
 }
+
+.stripe-input {
+    border: 1px solid rgb(118, 118, 118);
+    border-radius: 2px;
+    height: 30px;
+    padding: 6px;
+}
+
+.expiry-cvv {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.cvv-input {
+    min-width: 50px;
+}

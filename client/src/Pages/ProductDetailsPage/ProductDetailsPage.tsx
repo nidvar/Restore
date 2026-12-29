@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { useParams } from "react-router";
 import type {ProductItemType} from "../../Components/Product/Product.type"
 import Button from "../../Components/Button/Button";
-import { addItemToBasket } from "../API/BasketApi";
+import { addItemToBasket } from "../../API/BasketApi";
 import { GlobalStateContext } from "../../Context/GlobalStateContext";
 
 import './ProductDetailsPage.css';

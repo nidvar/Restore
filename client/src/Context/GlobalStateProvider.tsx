@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { BasketType, CustomerType, ItemType, UserType } from "../Types";
 import { GlobalStateContext } from "./GlobalStateContext";
-import { getBasket } from "../Pages/API/BasketApi";
+import { getBasket } from "../API/BasketApi";
 
 type GlobalStateProviderProps = {children: ReactNode;};
 
