@@ -18,9 +18,17 @@ export type UserType = {
   userName: string;
 };
 
+export type AddressType = {
+  city: string;
+  country: string;
+  state: string;
+  post_code: string;
+  line1: string;
+}
+
 export type CustomerType = {
   email: string;
   name: string;
-  address: string;
+  address: AddressType;
   phone: string;
 };

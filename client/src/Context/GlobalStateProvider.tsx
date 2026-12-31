@@ -41,16 +41,21 @@ export function GlobalStateProvider({ children }: GlobalStateProviderProps) {
     const data = await getBasket();
     let total = 0;
     let quantity = 0;
-    if(data && data.items.length > 0){
+    console.log(data);
+    if(data && data.items && data.items.length > 0){
       data.items.forEach((item: ItemType)=>{
         const cost = (item.price/100) * (item.quantity);
         total = total + cost;
         quantity = quantity + item.quantity;
       })
+      setGlobalBasket(data);
+      setTotalCost(total);
+      setQuantity(quantity);
+    }else{
+      setGlobalBasket(undefined);
+      setQuantity(0);
+      setTotalCost(0);
     }
-    setGlobalBasket(data);
-    setTotalCost(total);
-    setQuantity(quantity);
   }
 
   const logout = async ()=>{

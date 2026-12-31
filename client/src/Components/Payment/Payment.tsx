@@ -55,7 +55,7 @@ function Payment() {
       }
 
       setSuccess('win');
-      await handleEmptyBasket();
+      await grabOrder();
     } catch (error) {
       console.error(error);
     }
@@ -72,6 +72,41 @@ function Payment() {
     setNameOnCardError(nameIsEmpty);
     if (!nameIsEmpty) void handlePayment();
   };
+
+  const grabOrder = async () =>{
+    const body = {
+      shippingAddress: {
+        name: context?.customer?.name,
+        city: context?.customer?.address.city,
+        country: context?.customer?.address.country,
+        line1: context?.customer?.address.line1,
+        post_code: context?.customer?.address.post_code,
+        state: context?.customer?.address.state,
+        email: context?.customer?.email
+      },
+      paymentSummary: {
+        last4: 4242,
+        brand: 'VISA',
+        expMonth: 12,
+        expYear: 2030
+      }
+    }
+    try {
+      const response = await fetch("https://localhost:5001/api/orders", { 
+        method: "POST", 
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+      const data = await response.json();
+      console.log(data);
+      await handleEmptyBasket();
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
   const displayContent = ()=>{
     if(success === "win"){

@@ -12,7 +12,12 @@ function Address() {
   const [email, setEmail] = useState(context?.customer?.email ?? '');
   const [name, setName] = useState(context?.customer?.name ?? '');
   const [phone, setPhone] = useState(context?.customer?.phone ?? '');
-  const [address, setAddress] = useState(context?.customer?.address ?? '');
+
+  const [city, setCity] = useState(context?.customer?.address.city ?? '');
+  const [state, setState] = useState(context?.customer?.address.state ?? '');
+  const [country, setCountry] = useState(context?.customer?.address.country ?? '');
+  const [post_code, setPostCode] = useState(context?.customer?.address.post_code ?? '');
+  const [line1, setAddressLine1] = useState(context?.customer?.address.line1 ?? '');
 
   const [emailError, setEmailError] = useState(false);
   const [nameError, setNameError] = useState(false);
@@ -34,15 +39,15 @@ function Address() {
     if(phone == ''){
       sePhoneError(true);
     }
-    if(address == ''){
+    if(city == '' || country == '' || state == '' || post_code == ''){
       setAddressError(true);
     }
 
-    if(email == '' || name == '' || phone == '' || address == ''){
+    if(email == '' || name == '' || phone == '' || city == '' || country == '' || state == '' || post_code == ''){
       return;
     }
 
-    context?.setCustomer({email,name,phone,address});
+    context?.setCustomer({email,name,phone, address: {city, state, post_code, country, line1}});
     context?.setPaymentSteps(1);
   }
 
@@ -51,7 +56,12 @@ function Address() {
       <Input type="email" label="Email" errorMessage="Email error" error={emailError} grabData={setEmail} setValue={context?.customer?.email} />
       <Input type="text" label="Name" errorMessage="Name error" error={nameError} grabData={setName} setValue={context?.customer?.name} />
       <Input type="text" label="Phone" errorMessage="Phone error" error={phoneError} grabData={setPhone} setValue={context?.customer?.phone} />
-      <Input type="text" label="Address" errorMessage="Address error" error={addressError} grabData={setAddress} setValue={context?.customer?.address} />
+      <p>Shipping Address</p>
+      <Input type="text" label="City" errorMessage="Address error" error={addressError} grabData={setCity} setValue={context?.customer?.address.city} />
+      <Input type="text" label="State" errorMessage="Address error" error={addressError} grabData={setState} setValue={context?.customer?.address.state} />
+      <Input type="text" label="Country" errorMessage="Address error" error={addressError} grabData={setCountry} setValue={context?.customer?.address.country} />
+      <Input type="text" label="Post code" errorMessage="Address error" error={addressError} grabData={setPostCode} setValue={context?.customer?.address.post_code} />
+      <Input type="text" label="Address Line 1" errorMessage="Address error" error={addressError} grabData={setAddressLine1} setValue={context?.customer?.address.line1} />
       <Button buttonText="Continue to payment" fn={handleSubmit}></Button>
     </div>
   )
